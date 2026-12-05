@@ -6,7 +6,7 @@ A hands-on **wireless networking** lab that takes a **Linksys WRT54G** (Wireless
 ![Wireless](https://img.shields.io/badge/Wireless-802.11g%20%7C%20WPA--PSK-1565C0)
 ![Services](https://img.shields.io/badge/Services-DHCP%20%7C%20Static%20WAN-2E7D32)
 
-**Last updated:** December 4, 2026
+**Last updated:**  July 3, 2026
 
 ---
 
@@ -23,7 +23,9 @@ A hands-on **wireless networking** lab that takes a **Linksys WRT54G** (Wireless
 
 ## 🗺️ Network Topology
 
-[![Network topology](docs/images/topology.svg)](docs/images/topology.svg)
+[![Network diagram](screenshots/01-network-diagram.png)](screenshots/01-network-diagram.png)
+
+Packet Tracer view of the lab. Packet Tracer has no WRT54G model, so the **WRT300N** wireless router stands in for it. A redrawn diagram with the addressing, including the cellphone, is in [docs/topology.md](docs/topology.md).
 
 ---
 
@@ -36,14 +38,14 @@ Linksys-WRT54G-Wireless-Router-Configuration/
 ├── configs/
 │   └── router-settings.txt         # every setting used, secrets as placeholders
 ├── docs/
-│   ├── images/topology.svg
+│   ├── images/topology.svg         # redrawn diagram with addressing
 │   ├── setup.md                    # step-by-step build
 │   ├── topology.md                 # addressing, DHCP pool and subnet maths
 │   ├── verification.md             # checks, expected results and evidence
 │   └── troubleshooting.md
 ├── scripts/
 │   └── verify-connectivity.sh      # ping and web check from Host A
-└── screenshots/                    # 13 numbered screenshots (sensitive fields redacted)
+└── screenshots/                    # 14 numbered screenshots (sensitive fields redacted)
 ```
 
 ---
@@ -161,14 +163,25 @@ Every check is described in [docs/verification.md](docs/verification.md).
 
 ## 🖼️ Screenshots
 
-| | |
-|---|---|
-| ![Ping the default router](screenshots/01-ping-router-default.png) **Host A reaches the reset router** | ![WAN settings](screenshots/03-wan-static-ip.png) **Static WAN settings** |
-| ![LAN and DHCP](screenshots/06-lan-dhcp-after-reconnect.png) **LAN address and DHCP pool** | ![Wireless settings](screenshots/07-wireless-basic-settings.png) **G-only, SSID and channel** |
-| ![Wireless security](screenshots/08-wireless-security.png) **WPA pre-shared key (key redacted)** | ![DHCP clients](screenshots/10-dhcp-active-table.png) **DHCP clients (names and MACs redacted)** |
-| ![Wireless status](screenshots/11-wireless-status.png) **Wireless status (MAC redacted)** | ![Ping the cellphone](screenshots/13-ping-cellphone.png) **Ping to the cellphone** |
+| # | Screenshot | File |
+|---|------------|------|
+| 1 | Packet Tracer network diagram | [01-network-diagram.png](screenshots/01-network-diagram.png) |
+| 2 | Host A pings the reset router | [02-ping-router-default.png](screenshots/02-ping-router-default.png) |
+| 3 | Router login prompt | [03-router-login-prompt.png](screenshots/03-router-login-prompt.png) |
+| 4 | Static WAN settings | [04-wan-static-ip.png](screenshots/04-wan-static-ip.png) |
+| 5 | LAN settings before saving | [05-lan-dhcp-before-save.png](screenshots/05-lan-dhcp-before-save.png) |
+| 6 | WAN after reconnecting at 172.31.1.1 | [06-wan-after-reconnect.png](screenshots/06-wan-after-reconnect.png) |
+| 7 | LAN address and DHCP pool after reconnecting | [07-lan-dhcp-after-reconnect.png](screenshots/07-lan-dhcp-after-reconnect.png) |
+| 8 | Wireless basics: G-only, SSID, channel | [08-wireless-basic-settings.png](screenshots/08-wireless-basic-settings.png) |
+| 9 | Wireless security: WPA key (redacted) | [09-wireless-security.png](screenshots/09-wireless-security.png) |
+| 10 | Administration: password and remote management | [10-administration.png](screenshots/10-administration.png) |
+| 11 | DHCP Active IP Table (names and MACs redacted) | [11-dhcp-active-table.png](screenshots/11-dhcp-active-table.png) |
+| 12 | Wireless status (MAC redacted) | [12-wireless-status.png](screenshots/12-wireless-status.png) |
+| 13 | Host A pings Host B | [13-ping-host-b.png](screenshots/13-ping-host-b.png) |
+| 14 | Host A pings the cellphone | [14-ping-cellphone.png](screenshots/14-ping-cellphone.png) |
 
-All 13 screenshots are in [screenshots/](screenshots/).
+Screenshots have the Wi-Fi key, other people's device names and device MAC addresses blacked out.
+
 
 ---
 
