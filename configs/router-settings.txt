@@ -1,0 +1,51 @@
+# Linksys WRT54G (firmware v3.01.3): settings used in this lab
+# The router is configured through its web interface; this file records every value.
+# Secrets are placeholders. Use your own strong values.
+
+[Reset]
+Method                 = hold the reset button 10-15 seconds while powering on
+Default address        = http://192.168.1.1
+Default login          = username blank, password "admin" (changed in Administration)
+
+[Setup > Basic Setup > Internet Setup (WAN, simulated)]
+Connection type        = Static IP
+Internet IP address    = 198.133.219.1
+Subnet mask            = 255.255.255.0
+Gateway                = 198.133.219.254
+Static DNS 1           = 198.133.219.10
+Static DNS 2 and 3     = 0.0.0.0
+Router name            = WRT54G
+MTU                    = Auto (1500)
+
+[Setup > Basic Setup > Network Setup (LAN)]
+Local IP address       = 172.31.1.1
+Subnet mask            = 255.255.255.224    # /27, usable hosts .1 to .30
+DHCP server            = Enable
+Starting IP address    = 172.31.1.5         # shows 192.168.1.5 until Save Settings
+Maximum DHCP users     = 25                 # leases 172.31.1.5 to 172.31.1.29
+Client lease time      = 0                  # 0 means one day
+WINS                   = 0.0.0.0
+Time zone              = (GMT-08:00) Pacific Time (USA & Canada), adjust for daylight saving
+
+[Wireless > Basic Wireless Settings]
+Network mode           = G-Only
+SSID                   = MyHomeNetworkC     # station letter C
+Channel                = 1 - 2.412 GHz
+SSID broadcast         = Enable
+
+[Wireless > Wireless Security]
+Security mode          = WPA Pre-Shared Key
+WPA algorithm          = TKIP               # WPA2/AES was not offered on this firmware
+WPA shared key         = <wpa-passphrase>
+Group key renewal      = 3600 seconds
+
+[Administration > Management]
+Router password        = <router-password>
+Access server          = HTTP
+Wireless access web    = Enable
+Remote management      = Disable
+UPnP                   = Enable             # default; see the security notes in the README
+
+[Verification]
+Router from Host A     = ping 192.168.1.1 (before) / 172.31.1.1 (after)
+DHCP clients seen      = 172.31.1.5, 172.31.1.6, 172.31.1.7
